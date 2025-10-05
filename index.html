@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ระบบจัดเก็บข้อมูลอัตโนมัติ — Presentation</title>
+  <meta name="description" content="สรุปผลงาน: ระบบจัดเก็บข้อมูลอัตโนมัติ (Macro & VBA) — เก็บข้อมูลลูกค้า สร้าง PDF อัตโนมัติ" />
+
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --text: #0b0b0b;
+      --muted: #555;
+      --card: #ffffff;
+      --border: #e6e6e6;
+      --accent: #111;
+      --max-width: 1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai";
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 40px 20px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0.3px; }
+    .brand small { color: var(--muted); font-size: 14px; }
+    nav a { color: var(--muted); margin-left: 16px; font-size: 15px; transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    .hero { display: grid; grid-template-columns: 1fr 320px; gap: 30px; align-items: start; margin-top: 20px; }
+    .card { background: var(--card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
+    .intro h2 { margin: 0 0 12px 0; font-size: 24px; line-height: 1.3; }
+    .intro p { color: var(--muted); line-height: 1.7; margin: 0 0 15px 0; }
+
+    .section { margin-top: 20px; }
+    .section h3, .section h4 { margin: 0 0 10px 0; color: var(--accent); }
+    .section p, .section li { color: var(--muted); line-height: 1.6; }
+    ul.learn { list-style: none; padding: 0; margin: 0; }
+    ul.learn li { background: #fafafa; padding: 14px; border-radius: 10px; margin-bottom: 10px; color: var(--muted); border: 1px solid var(--border); font-size: 15px; }
+
+    /* Gallery 3 คอลัมน์ */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 15px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .meta small { color: var(--muted); display: block; margin-top: 6px; }
+    .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+
+    footer { margin-top: 50px; padding: 22px 0; color: var(--muted); text-align: center; border-top: 1px solid var(--border); font-size: 14px; }
+
+    /* Two column layout */
+    .two-col { display: grid; grid-template-columns: 1fr 360px; gap: 25px; margin-top: 25px; }
+
+    /* Responsive */
+    @media (max-width: 980px) { 
+      .hero { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 640px) { 
+      .brand h1 { font-size: 20px; }
+      nav a { margin-left: 10px; font-size: 14px; }
+      .pill { padding: 5px 10px; font-size: 12px; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>ระบบจัดเก็บข้อมูลอัตโนมัติ</h1>
+        <small>Macro & VBA — Excel-based automation</small>
+      </div>
+      <nav>
+        <a href="#about">เกี่ยวกับ</a>
+        <a href="#features">ฟีเจอร์หลัก</a>
+        <a href="#gallery">สกรีนช็อต</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="card intro">
+          <h2>ระบบจัดเก็บข้อมูลลูกค้าอัตโนมัติ — ลดงานซ้ำ เพิ่มความเป็นระบบ</h2>
+          <p>โครงการนี้พัฒนาขึ้นเพื่อช่วยให้การจัดเก็บข้อมูลลูกค้ามีความเป็นระเบียบและใช้งานสะดวกขึ้น โดยระบบสามารถบันทึกข้อมูลที่กรอกเข้ามา และสร้างเอกสารอัตโนมัติในรูปแบบไฟล์ PDF เพื่อส่งต่อให้ฝ่ายที่เกี่ยวข้อง เช่น ฝ่ายประสานงานหรือฝ่ายผลิต</p>
+          <div class="section">
+            <h3>แนวคิดก่อนการพัฒนา</h3>
+            <p>ผมสังเกตว่าฝ่ายเซลส์ยังใช้ Excel เป็นหลัก ทำให้ข้อมูลซ้ำซ้อนและเสียเวลา จึงออกแบบระบบด้วย Macro & VBA เพื่ออัตโนมัติขั้นตอนซ้ำ เพิ่มความแม่นยำ และลดเวลาทำงาน</p>
+          </div>
+        </div>
+
+        <aside class="card" style="min-width:260px;">
+          <div class="meta">
+            <span class="pill">เทคโนโลยี: Macro & VBA (Excel)</span>
+            <small>ปรับแต่งได้ตามฟอร์มของบริษัท</small>
+            <div class="section">
+              <h4>สรุปสั้น ๆ</h4>
+              <p>บันทึกข้อมูล → จัดเก็บฐานข้อมูล → สร้าง PDF อัตโนมัติ → ส่งต่อฝ่ายที่เกี่ยวข้อง</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Features + Gallery -->
+      <section id="features" class="two-col">
+        <div class="card">
+          <h3>ฟีเจอร์หลักของระบบ</h3>
+          <ul class="learn features-list">
+            <li><strong>บันทึกข้อมูลลูกค้า</strong><br /><small>ฟอร์มปรับแต่งได้ (ชื่อ, ที่อยู่, เบอร์ติดต่อ, รายละเอียดการสั่งซื้อ)</small></li>
+            <li><strong>จัดการฐานข้อมูลอัตโนมัติ</strong><br /><small>รวมข้อมูล ลดการซ้ำซ้อน และจัดระเบียบ</small></li>
+            <li><strong>สร้างเอกสาร PDF อัตโนมัติ</strong><br /><small>แปลงข้อมูลเป็นเอกสารพร้อมพิมพ์หรือส่งต่อ</small></li>
+            <li><strong>ปรับแต่งด้วย VBA</strong><br /><small>แก้โค้ด VBA เพื่อปรับ workflow ให้เข้ากับองค์กร</small></li>
+            <li><strong>ประหยัดเวลา</strong><br /><small>ลดงานซ้ำ ลดข้อผิดพลาดจากการคีย์ข้อมูล</small></li>
+            <li><strong>รองรับการส่งต่อไฟล์</strong><br /><small>ส่ง PDF ให้ฝ่ายที่เกี่ยวข้องหรือเก็บระบบภายในได้ทันที</small></li>
+          </ul>
+
+          <div class="section">
+            <h4>ขั้นตอนการทำงาน (ภาพรวม)</h4>
+            <ol style="margin-left: 18px;">
+              <li>กรอกข้อมูลผ่านฟอร์ม Excel</li>
+              <li>รัน Macro เพื่อตรวจสอบและบันทึกข้อมูล</li>
+              <li>ระบบรวมข้อมูลเข้าสู่ฐานข้อมูลหลัก</li>
+              <li>สร้างเอกสาร PDF อัตโนมัติ</li>
+              <li>ส่งออกหรือแชร์ไฟล์ให้ฝ่ายที่เกี่ยวข้อง</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <section id="gallery" class="card">
+          <h3>สกรีนช็อต (ตัวอย่างภาพ)</h3>
+          <div class="gallery">
+            <img src="ภาพถ่ายหน้าจอ 2568-10-05 เวลา 15.34.37.png" alt="หน้ากรอกข้อมูล (Form)" />
+            <img src="23.jpg" alt="ตัวอย่างไฟล์ PDF ที่สร้าง" />
+            <img src="2.jpg" alt="หน้าต่างแก้ไขโค้ด VBA" />
+            <img src="18.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="17.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="16.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="15.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="14.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="20.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="21.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="22.jpg" alt="ฐานข้อมูลใน Excel" />
+            <img src="13.jpg" alt="ฐานข้อมูลใน Excel" />
+          </div>
+        </section>
+      </section>
+
+      <!-- About / Background -->
+      <section id="about" class="section card">
+        <h3>เกี่ยวกับโปรเจกต์</h3>
+        <p>โปรเจกต์นี้เริ่มจากการสังเกตฝ่ายเซลส์ที่ยังพึ่งพา Excel และงานซ้ำซ้อน จึงพัฒนาระบบด้วย Macro & VBA เพื่ออัตโนมัติกระบวนการ ตั้งแต่บันทึกข้อมูล จัดการฐานข้อมูล และสร้าง PDF อัตโนมัติ ทำให้ workflow มีความรวดเร็วและแม่นยำมากขึ้น</p>
+
+        <div class="section">
+          <h4>สิ่งที่ได้จากการพัฒนา</h4>
+          <ul style="margin-left:18px;">
+            <li>ลดเวลาการจัดทำเอกสารและการคีย์ข้อมูลซ้ำ</li>
+            <li>ลดข้อผิดพลาดจากการคีย์ข้อมูลด้วยมือ</li>
+            <li>ได้เครื่องมือที่ปรับแต่งได้ตามความต้องการผู้ใช้</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>สร้างโดย: นายชยพล กฤตติขจรกุล — โปรเจกต์: ระบบจัดเก็บข้อมูลอัตโนมัติ</small>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="ขยายภาพ" />
+  </div>
+
+  <script>
+    const galleryImages = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
